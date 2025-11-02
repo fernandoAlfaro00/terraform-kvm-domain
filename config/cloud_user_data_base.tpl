@@ -1,5 +1,5 @@
 #cloud-config
-preserve_hostname: true
+preserve_hostname: false
 hostname: ${hostname}
 fqdn: ${hostname}.local
 users:
@@ -36,7 +36,8 @@ write_files:
       PermitEmptyPasswords no  
       X11Forwarding no  
       ClientAliveInterval 180  
-      ClientAliveCountMax 3  
+      ClientAliveCountMax 3
+      Subsystem sftp /usr/lib/openssh/sftp-server
       
 runcmd:
   - resize2fs /dev/vda3

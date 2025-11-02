@@ -1,15 +1,15 @@
 
-output "vm_ip" {
+output "ip" {
   description = ""
   value       = try(libvirt_domain.this.network_interface.0.addresses.0, "")
 }
 
-output "vm_username" {
+output "username" {
   description = ""
-  value       = var.vm_username
+  value       = var.username
 }
 
-output "vm_passwd" {
+output "passwd" {
   description = ""
   value       = local.passwd
   sensitive   = true

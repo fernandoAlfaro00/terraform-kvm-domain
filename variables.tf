@@ -1,27 +1,25 @@
 #COMMON
-variable "pool" {
-  description = ""
-  default     = "default"
-}
 
-variable "source_os_image" {
-  description = ""
-  default     = "/home/akira/Documentos/IaC_media_center/debian-13-genericcloud-amd64-template.qcow2"
-
-}
-
-variable "name_os_image" {
-  description = ""
-  default     = ""
-}
 
 variable "disk_format" {
   description = ""
   default     = "qcow2"
 }
 
+variable "pool" {
+  description = ""
+  default     = "default"
+}
+
+variable "source_image_id" {
+  description = ""
+  default     = "/var/lib/libvirt/images/debian-13-genericcloud-amd64-template.qcow2"
+
+}
+
+
 # VM(S)
-variable "vm_name" {
+variable "name" {
   description = ""
   default     = ""
 }
@@ -31,37 +29,37 @@ variable "content_user_data" {
   default     = ""
 }
 
-variable "vm_memory" {
+variable "memory" {
   description = ""
   default     = "8192"
 }
 
-variable "vm_vcpu" {
+variable "vcpu" {
   description = ""
   default     = "4"
 }
 
-variable "vm_autostart" {
+variable "autostart" {
   description = ""
   default     = true
 }
 
-variable "vm_hostname" {
-  description = ""
-  default     = ""
-} 
-
-variable "vm_keypair_name" {
+variable "hostname" {
   description = ""
   default     = ""
 }
 
-variable "vm_username" {
+variable "keypair_name" {
+  description = ""
+  default     = ""
+}
+
+variable "username" {
   description = ""
   default     = "admin"
 }
 
-variable "vm_password" {
+variable "password" {
   description = ""
   default     = ""
   sensitive   = true
@@ -77,6 +75,22 @@ variable "qemu_agent" {
   default = true
 }
 
-variable "ip_static" {
+variable "ip_static_default" {
+  default = ""
+}
+
+
+variable "subnet_by_default" {
+  default = true
+
+}
+
+variable "subnet_by_lan" {
+  default = false
+
+}
+
+
+variable "ip_static_lan" {
   default = ""
 }
