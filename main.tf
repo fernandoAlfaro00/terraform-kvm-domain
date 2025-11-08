@@ -27,7 +27,7 @@ data "template_file" "init_network" {
 
   count    = local.config_ip_static_default ? 1 : 0
   template = local.cloud_init_network
-
+  
   vars = {
     ip_static = local.ip_default_with_prefixlength
   }

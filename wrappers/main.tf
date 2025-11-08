@@ -12,13 +12,13 @@ module "wrapper" {
   hostname          = try(each.value.hostname, "")
   keypair_name      = try(each.value.keypair_name, var.defaults.keypair_name, null)
   username          = try(each.value.username, var.defaults.username, "admin")
-  password          = try(each.value.password, var.defaults.password,null)
+  password          = try(each.value.password, var.defaults.password,"")
   ssh_port          = try(each.value.ssh_port, var.defaults.ssh_port, 22)
   qemu_agent        = try(each.value.qemu_agent, var.defaults.qemu_agent,true)
-  ip_static_default = try(each.value.ip_static_default, null)
+  ip_static_default = try(each.value.ip_static_default, "")
   subnet_by_default = try(each.value.subnet_by_default, var.defaults.subnet_by_default, true)
   subnet_by_lan     = try(each.value.subnet_by_lan, false)
-  ip_static_lan     = try(each.value.ip_static_lan, null)
+  ip_static_lan     = try(each.value.ip_static_lan, "")
 
 }
 
