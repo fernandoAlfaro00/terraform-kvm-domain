@@ -4,11 +4,11 @@
 resource "random_password" "password" {
   count            = length(var.password) > 0 ? 0 : 1
   length           = 12
-  special          = false # sin caracteres raros
-  upper            = true  # mayúsculas
-  lower            = true  # minúsculas
-  numeric          = true  # números
-  override_special = "_-"  # si quisieras algunos símbolos simples
+  special          = false
+  upper            = true
+  lower            = true
+  numeric          = true
+  override_special = "_-"
 }
 
 data "template_file" "init" {
@@ -27,7 +27,7 @@ data "template_file" "init_network" {
 
   count    = local.config_ip_static_default ? 1 : 0
   template = local.cloud_init_network
-  
+
   vars = {
     ip_static = local.ip_default_with_prefixlength
   }
@@ -59,9 +59,8 @@ resource "libvirt_cloudinit_disk" "commoninit" {
 
 # VM image 
 resource "libvirt_volume" "disk" {
-  name = "${var.name}.${var.disk_format}"
-  pool = var.pool
-  # base_volume_id = libvirt_volume.os_image.id
+  name           = "${var.name}.${var.disk_format}"
+  pool           = var.pool
   base_volume_id = var.source_image_id
   format         = var.disk_format
 }

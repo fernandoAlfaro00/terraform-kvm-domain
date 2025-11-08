@@ -5,12 +5,12 @@ output "ip" {
 }
 
 output "username" {
-  description = ""
+  description = "default username"
   value       = var.username
 }
 
-output "passwd" {
-  description = ""
+output "user_password" {
+  description = "default password"
   value       = local.passwd
   sensitive   = true
 }

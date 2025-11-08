@@ -1,11 +1,10 @@
 
-
 ```yaml
 module "domain_wrapper" {
   source = "..//wrappers"
 
   defaults = { 
-    keypair_name      = "examplekey.pub"
+    keypair_name      = "example.pub"
     password          = "example"
   }
 
@@ -28,5 +27,4 @@ output "wrapper" {
   value       = module.domain_wrapper
   sensitive = true
 }
-
 ```
